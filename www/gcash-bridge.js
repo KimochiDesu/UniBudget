@@ -12,7 +12,12 @@
   var GcashWatcher = Cap.registerPlugin("GcashWatcher");
   window.GcashWatcher = GcashWatcher;
 
+  var fedRecently = {};
   function feed(text) {
+    if (!text) return;
+    var now = Date.now();
+    if (fedRecently[text] && (now - fedRecently[text]) < 3000) return;
+    fedRecently[text] = now;
     if (window.UniBudget && window.UniBudget.isReady && window.UniBudget.isReady()) {
       window.UniBudget.ingestGcash(text);
     }
@@ -110,6 +115,9 @@
       mark("gc-s2", s.sms);
       mark("gc-s3", s.postNotifications);
       mark("gc-s4", s.battery);
+      if (window.GamificationEngine && window.state && (s.notificationAccess || s.sms)) {
+        GamificationEngine.awardXp(window.state, "CONNECT_WALLETS");
+      }
     } catch (e) {}
   }
   function mark(id, ok) {
