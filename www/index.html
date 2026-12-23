@@ -133,8 +133,8 @@
 
   /* ---------- Layout ---------- */
   main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
-  .grid { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .grid { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 
   .card {
     background: var(--card); border-radius: var(--radius);
@@ -256,6 +256,11 @@
   }
   .txn:hover .del { opacity: 1; }
   .txn .del:hover { color: var(--spent); background: rgba(220,38,38,.12); }
+  @media (max-width: 560px) {   /* small phones: room for the name, over two lines if needed */
+    .txns { padding-left: 8px; padding-right: 8px; }
+    .txn { gap: 10px; padding-left: 10px; padding-right: 6px; }
+    .txn .desc .t { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  }
   .empty { text-align: center; color: var(--muted); padding: 40px 20px; font-size: 14px; }
   .empty .big { font-size: 34px; margin-bottom: 8px; }
 
